@@ -309,9 +309,124 @@ from Accounts;
 
 -- Display maximum transaction amount using a window function
 
-select TransactionID, Amount,
-     max(Amount) over () AS Max_Transaction_Amount
-from Transactions;  
+
+select * from customers
+where FirstName like "A%";
+
+select * from customers
+where Email like "%gmail%";
+
+select * from customers
+where LastName like "%kar";
+
+select * from customers
+where FirstName like "R%";
+
+select * from customers
+where Email like "%yahoo%";
+
+select * from customers
+where LastName like "P%";
+
+select * from customers
+where Phone like "%qq";
+
+select * from Accounts
+where AccountType in ("Savings","Current");
+
+select * from Transactions
+where TransactionType in ("Deposit","Withdrawl");
+
+select * from customers
+where CustomerID in (101,102,105);
+
+select * from Accounts
+where AccountType in ("Salary","Savings");
+
+
+select * from transactions 
+where TransactionType in ("Deposit","Payment");
+
+select * from customers
+where CustomerID in (103,104);
+
+select * from Accounts
+where AccountID in (201,202);
+
+SELECT *
+FROM Customers
+ORDER BY LastName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC;
+
+select *
+from Customers
+order by FirstName;
+
+select *
+from Accounts
+order by AccountType;
+
+select *
+from transactions
+order by amount desc;
+
+select * 
+from customers
+order by DateOfBirth;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 5;
+
+SELECT *
+FROM Customers
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 3;
+
+select *
+from Transactions
+order by Amount desc
+LIMIT 3;
+
+select *
+from customers
+limit 4;
+
+select *
+from Accounts
+limit 3 offset 2;
+
+select * from transactions;
+
+select * from Transactions
+order by TransactionDate desc
+limit 5;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
+
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
 
 
 
