@@ -575,4 +575,55 @@ select LoanID, CustomerID, LoanAmount,
 LEAD(LoanAmount) over (order by LoanAmount desc) as NextLoanAmount
 from Loans;
 
+select
+a.AccountID , a.AccountType, a.Balance, t.TransactionID, t.TransactionDate, t.TransactionType, t,Amount
+FROM Accounts a
+INNER JOIN Transactions t
+ON a.AccountID = t.AccountID;
+
+SELECT
+    a.AccountID, a.AccountType, a.Balance,
+    t.TransactionID,
+    t.TransactionDate,
+    t.TransactionType,
+    t.Amount
+FROM Accounts a
+INNER JOIN Transactions t
+ON a.AccountID = t.AccountID;
+
+SELECT
+a.AccountID, a.AccountType, a.Balance,
+t.TransactionID,
+t.TransactionDate,
+t.TransactionType,
+t.Amount
+FROM Accounts a LEFT JOIN Transactions t ON a.AccountID = t.AccountID;
+
+
+select* from transactions;
+
+select
+a.AccountID, a.AccountType, a.Balance,
+t.TransactionID,
+t.TransactionDate,
+t.TransactionType,
+t.Amount
+FROM Accounts a LEFT JOIN Transactions t ON a.AccountID = t.AccountID
+where t.TransactionType = 'Deposit';
+
+SELECT
+a.AccountID, a.AccountType, a.Balance,
+t.TransactionID,
+t.TransactionDate,
+t.TransactionType,
+t.Amount
+FROM Accounts a LEFT JOIN Transactions t ON a.AccountID = t.AccountID
+WHERE a.Balance > 30000
+ORDER BY a.Balance DESC;
+
+
+
+
+
+
 
