@@ -622,8 +622,164 @@ WHERE a.Balance > 30000
 ORDER BY a.Balance DESC;
 
 
+CREATE DATABASE joins_db;
+
+USE joins_db;
+
+CREATE TABLE departments (
+dept_id INT PRIMARY KEY,
+dept_name VARCHAR(50),
+location VARCHAR(50)
+);
+
+INSERT INTO departments VALUES
+(101, 'IT', 'Pune'),
+(102, 'HR', 'Mumbai'),
+(103, 'Sales', 'Delhi'),
+(104, 'Finance', 'Pune'),
+(105, 'Marketing', 'Bangalore'),
+(106, 'Operations', 'Hyderabad'),
+(107, 'Research', 'Mumbai');
 
 
+CREATE TABLE employees (
+emp_id INT PRIMARY KEY,
+emp_name VARCHAR(50),
+dept_id INT,
+salary INT,
+joining_date DATE,
+manager_id INT
+);
 
+INSERT INTO employees VALUES
+(1, 'Suraj', 101, 90000, '2020-01-15', NULL),
+(2, 'Rahul', 101, 60000, '2022-01-15', 1),
+(3, 'Amit', 101, 70000, '2021-03-10', 1),
+(4, 'Neha', 102, 50000, '2023-06-12', 5),
+(5, 'Priya', 102, 75000, '2020-08-20', NULL),
+(6, 'Kunal', 103, 55000, '2022-04-18', 7),
+(7, 'Sneha', 103, 80000, '2021-09-25', NULL),
+(8, 'Rohan', 101, 70000, '2023-02-14', 1),
+(9, 'Pooja', 102, 50000, '2022-07-11', 5),
+(10, 'Akash', 103, 45000, '2024-01-10', 7),
+(11, 'Vishal', 104, 85000, '2021-11-15', NULL),
+(12, 'Anjali', 104, 65000, '2022-12-05', 11),
+(13, 'Omkar', 104, 75000, '2023-03-18', 11),
+(14, 'Sakshi', 105, 55000, '2023-08-21', 15),
+(15, 'Aditya', 105, 80000, '2020-02-12', NULL),
+(16, 'Nikita', 101, 60000, '2022-10-09', 1),
+(17, 'Pratik', 104, 50000, '2024-04-15', 11),
+(18, 'Shreya', 105, 70000, '2021-06-19', 15),
+(19, 'Yash', NULL, 45000, '2023-09-23', NULL),
+(20, 'Rutuja', NULL, 80000, '2020-12-17', NULL);
+
+
+SELECT * FROM employees;
+
+SELECT * FROM departments;
+
+
+select upper(e.emp_name) as emp_name, lower(d.dept_id) as dept_id from employees e
+left join departments departments
+on e.dept_id = d.dept_id
+where e.emp_id is null
+
+union all
+
+select upper(e.emp_name) as emp_name, lower(d.dept_id) as dept_id from employees e
+right join departments departments
+on e.dept_id = d.dept_id
+where e.emp_id is null;
+
+
+create database if not exists subquery_db;
+
+use subquery_db;
+
+create table departments (
+dept_id int primary key,
+dept_name varchar(50),
+location varchar(50)
+);
+
+insert into departments values
+(101, 'it', 'pune'),
+(102, 'hr', 'mumbai'),
+(103, 'sales', 'pune'),
+(104, 'finance', 'delhi'),
+(105, 'marketing', 'mumbai');
+
+
+create table employees (
+emp_id int primary key,
+emp_name varchar(50),
+salary int,
+dept_id int,
+foreign key (dept_id) references departments(dept_id)
+);
+
+insert into employees values
+(1, 'rahul', 60000, 101),
+(2, 'amit', 80000, 101),
+(3, 'neha', 50000, 102),
+(4, 'priya', 70000, 102),
+(5, 'kunal', 40000, 103),
+(6, 'sneha', 60000, 103),
+(7, 'rohan', 90000, 104),
+(8, 'pooja', 30000, 104),
+(9, 'akash', 50000, 101),
+(10, 'riya', 70000, 103);
+
+
+select * from employees;
+
+select * from department;
+
+select *from employee e where 
+
+select
+ AVG(Amount)
+FROM Transactions;
+
+SELECT AVG(Amount)
+FROM Transactions;
+  
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance >
+(
+    SELECT AVG(Balance)
+    FROM Accounts
+)
+ORDER BY Balance DESC;  
+
+
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE AccountID IN
+(
+    SELECT AccountID
+    FROM Transactions
+    WHERE TransactionType = 'Deposit'
+);
+SELECT
+    AccountID,
+    AccountType,
+    Balance,
+    CustomerID
+FROM Accounts
+WHERE Balance =
+(
+    SELECT MAX(Balance)
+    FROM Accounts
+);
 
 
